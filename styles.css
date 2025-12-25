@@ -1,0 +1,451 @@
+/* styles.css - Kode Lengkap dan FINAL (Dipercantik) */
+
+:root {
+  /* Skema Warna Baru (Terinspirasi dari referensi) */
+  --bg: #f5f7fa; /* Latar belakang sangat terang (hampir putih) */
+  --panel: #ffffff; /* Warna panel/card/header (putih bersih) */
+  --text: #333d47; /* Warna teks gelap */
+  --muted: #6b7280; /* Warna teks pendukung */
+  --accent: #10b981; /* Aksen warna 1 (Hijau Teal) */
+  --accent2: #34d399; /* Aksen warna 2 (Hijau sedikit lebih terang) */
+  --border-light: #e2e8f0; /* Warna border terang */
+  --shadow-light: rgba(0, 0, 0, 0.08); /* Bayangan lembut */
+  --shadow-medium: rgba(0, 0, 0, 0.15); /* Bayangan sedikit lebih kuat */
+}
+
+/* Reset Dasar */
+* { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: block; 
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+  
+  /* Latar belakang polos dengan sedikit gradasi lembut jika diperlukan,
+     atau cukup satu warna background. Untuk referensi, latar putih bersih */
+  background: var(--bg);
+  /* background-attachment: fixed; -- Dihapus karena tidak relevan dengan polos */
+  
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.main-content {
+    padding-top: 60px; /* Jarak agar konten di bawah fixed header */
+}
+
+.container { 
+    max-width: 960px; 
+    width: 100%; 
+    margin: 0 auto; 
+    padding: 24px; 
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==================================== */
+/* 2. HEADER & NAVIGASI */
+/* ==================================== */
+.header-nav {
+    background: var(--panel);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px var(--shadow-light); /* Bayangan lebih lembut */
+}
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+}
+.logo {
+    font-size: 1.6em; /* Ukuran logo sedikit lebih besar */
+    font-weight: 700;
+    color: var(--accent);
+}
+.nav-links {
+    list-style: none;
+    margin: 0; padding: 0;
+    display: flex;
+    gap: 25px; /* Jarak antar link navigasi */
+}
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+.nav-links a:hover {
+    color: var(--accent); /* Warna hover aksen */
+}
+
+/* ==================================== */
+/* 3. SECTION & HERO */
+/* ==================================== */
+section {
+    padding: 80px 0; /* Padding vertikal lebih besar untuk setiap section */
+    scroll-margin-top: 60px; /* Penting untuk smooth scroll navigasi */
+}
+
+header { 
+    text-align: center; 
+    margin-bottom: 40px; /* Margin bawah header section lebih besar */
+}
+header h1 { 
+    font-size: 2.8em; /* Judul lebih besar */
+    color: var(--text);
+    margin-bottom: 12px; 
+}
+header p { 
+    color: var(--muted); 
+    font-size: 1.1em;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#beranda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: calc(100vh - 60px); 
+    padding: 0; /* Hapus padding default section */
+}
+.hero-header h1 {
+    font-size: 3.5em; /* Judul hero sangat besar */
+    margin-bottom: 20px !important; 
+    line-height: 1.2;
+}
+.hero-header p {
+    font-size: 1.3em;
+}
+.action-btn {
+    margin-top: 40px;
+}
+.primary-link { 
+    display: inline-block;
+    padding: 14px 28px; /* Padding lebih besar */
+    border-radius: 10px; /* Sudut sedikit lebih tumpul */
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white; /* Teks putih untuk kontras */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3); /* Bayangan hijau lembut */
+}
+.primary-link:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Styling Pilihan Tanaman (Tombol) */
+.plant-selector {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Jarak antar tombol lebih besar */
+    margin: 40px 0;
+}
+
+.plant-button {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border-light); /* Border lebih halus */
+    padding: 12px 25px; /* Padding lebih besar */
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.05em;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px var(--shadow-light); /* Bayangan lembut */
+}
+
+.plant-button:hover {
+    background: var(--bg); /* Latar belakang hover lebih terang */
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.plant-button.active {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white; /* Teks putih untuk tombol aktif */
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background: var(--border-light); /* Warna separator lebih terang */
+    margin: 50px 0;
+}
+
+.upload-form {
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px var(--shadow-medium); /* Bayangan tegas untuk form */
+    margin-top: 30px;
+    opacity: 1; /* Default visible */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(0);
+}
+.upload-form.hidden {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    pointer-events: none; /* Mencegah interaksi saat disembunyikan */
+}
+.upload-form p strong {
+    color: var(--accent); /* Warna teks jenis tanaman yang dipilih */
+}
+
+
+/* Styling Bagian Tentang (Card Grid) */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Card lebih lebar */
+    gap: 30px; /* Jarak antar card lebih besar */
+    margin-top: 40px;
+}
+.card-grid .card {
+    background: var(--panel);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px var(--shadow-light); /* Bayangan lembut */
+    text-align: center;
+    border: 1px solid var(--border-light); /* Border tipis */
+}
+.card-grid .card h3 {
+    color: var(--accent); /* Judul card aksen */
+    margin-bottom: 10px;
+}
+.disease-lists-container {
+    margin-top: 70px; /* Margin atas lebih besar */
+    padding-top: 30px;
+    border-top: 1px solid var(--border-light);
+}
+.disease-lists-container h3 {
+    color: var(--text);
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+.disease-lists-container h4 {
+    color: var(--text); /* Warna judul tanaman */
+    margin-top: 35px;
+    margin-bottom: 15px;
+    border-bottom: 1px dotted var(--border-light);
+    padding-bottom: 8px;
+    font-size: 1.4em;
+}
+.disease-list {
+    list-style: disc;
+    padding-left: 25px;
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+.disease-list li {
+    margin-bottom: 8px;
+}
+
+/* ==================================== */
+/* 4. ELEMEN INTERAKSI & RESULT */
+/* ==================================== */
+
+/* Dropzone (Area Unggah) */
+.dropzone {
+  background: var(--bg); /* Latar belakang dropzone lebih terang */
+  border: 2px dashed var(--border-light); /* Border putus-putus lebih halus */
+  border-radius: 12px;
+  padding: 40px; /* Padding lebih besar */
+  text-align: center;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  margin-bottom: 30px;
+}
+.dropzone.dragover { 
+    border-color: var(--accent); 
+    background: #e6fff0; /* Latar belakang hijau lembut saat dragover */
+    transform: scale(1.01); 
+}
+.dropzone-content { 
+    display: grid; 
+    place-items: center; 
+    gap: 15px; 
+}
+.dropzone-content i.icon-upload {
+    font-size: 3em; /* Icon upload lebih besar */
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+.dropzone-content p {
+    color: var(--muted);
+    font-size: 1.05em;
+}
+.dropzone button { 
+    background: var(--accent); /* Tombol browse warna aksen */
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 1em;
+    transition: background 0.2s, transform 0.2s;
+}
+.dropzone button:hover { 
+    background: var(--accent2); 
+    transform: translateY(-1px);
+}
+.preview { 
+    max-width: 100%; /* Pastikan gambar pratinjau responsif */
+    height: auto;
+    max-height: 250px; /* Tinggi maksimum untuk pratinjau */
+    object-fit: contain; /* Memastikan gambar tidak terdistorsi */
+    border-radius: 8px; 
+    box-shadow: 0 4px 15px var(--shadow-medium); 
+    margin: 20px auto 30px auto; /* Margin atas dan bawah */
+    display: block; /* Agar margin auto bekerja */
+    border: 1px solid var(--border-light);
+}
+
+/* Dropdown Species Hint */
+label[for="speciesSelect"] {
+    color: var(--muted);
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    display: block;
+}
+select#speciesSelect {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 1em;
+    margin-bottom: 20px;
+}
+
+
+/* Tombol Utama (Prediksi Sekarang) */
+.primary { 
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); 
+    color: white; 
+    border: none; 
+    padding: 12px 25px; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    font-weight: 700; 
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 30px;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+.primary:hover:not(:disabled) { 
+    filter: brightness(1.05); 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+.primary:disabled { 
+    opacity: .6; 
+    cursor: not-allowed; 
+    background: var(--muted); /* Warna abu-abu saat disabled */
+    box-shadow: none;
+}
+.primary i.icon-search {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+
+/* Hasil Prediksi (Result) */
+.result {
+    margin-top: 50px;
+}
+.result .card { 
+    background: var(--panel); 
+    padding: 30px; 
+    border-radius: 12px; 
+    box-shadow: 0 5px 20px var(--shadow-medium); 
+    border: 1px solid var(--border-light);
+}
+.result .card h3 {
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-size: 1.6em;
+}
+.result .card p {
+    margin-bottom: 10px;
+}
+.result .card strong {
+    color: var(--accent);
+}
+.result .card hr {
+    border: none;
+    border-top: 1px dashed var(--border-light);
+    margin: 30px 0;
+}
+.result .card ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-top: 15px;
+    color: var(--muted);
+}
+.result .card ul li {
+    margin-bottom: 8px;
+}
+
+
+/* ==================================== */
+/* 5. FOOTER & ANIMASI */
+/* ==================================== */
+footer { 
+    text-align: center; 
+    margin-top: 80px; 
+    padding: 30px 0;
+    color: var(--muted); 
+    background: var(--panel);
+    box-shadow: 0 -2px 10px var(--shadow-light);
+}
+
+/* Spinner animation */
+.spinner-container { 
+    display: inline-block;
+    vertical-align: middle;
+    width: 20px; 
+    height: 20px;
+    margin-left: 8px;
+}
+.spinner {
+    width: 100%; height: 100%; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.2);
+    border-top-color: white; /* Warna spinner putih agar kontras dengan tombol hijau */
+    animation: spin .8s linear infinite; 
+    display: none; 
+    box-sizing: border-box;
+}
+
+@keyframes spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+/* --- ICON (Placeholder, gunakan Font Awesome atau sejenisnya) --- */
+/* Jika Anda tidak menggunakan Font Awesome atau library ikon, ikon ini tidak akan muncul */
+.icon-upload::before { content: "⬆️"; /* Contoh icon */ }
+.icon-search::before { content: "🔍"; /* Contoh icon */ }

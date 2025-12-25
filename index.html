@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi Penyakit Tanaman Monokotil AI</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    <nav class="header-nav">
+        <div class="container nav-content">
+            <div class="logo">MonokotilDoc AI</div>
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#klasifikasi">Klasifikasi</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+
+        <section id="beranda" class="hero-section">
+            <div class="container">
+                <header class="hero-header">
+                    <h1>Deteksi Penyakit Daun Tanaman Monokotil dengan AI</h1>
+                    <p class="muted">Aplikasi cerdas berbasis web untuk klasifikasi penyakit daun tanaman monokotil (Kelapa, Jagung, dan Pisang) menggunakan teknologi AI.</p>
+                </header>
+                <div class="action-btn">
+                    <a href="#klasifikasi" class="primary-link">Mulai Deteksi Sekarang</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="klasifikasi" class="upload-section">
+            <div class="container">
+                <header>
+                    <h2>Upload Gambar Tanaman</h2>
+                    <p class="muted">Pilih jenis tanaman yang akan Anda deteksi penyakitnya terlebih dahulu.</p>
+                </header>
+
+                <div class="plant-selector">
+                    <button class="plant-button" data-plant="kelapa">Kelapa</button>
+                    <button class="plant-button" data-plant="jagung">Jagung</button>
+                    <button class="plant-button" data-plant="pisang">Pisang</button>
+                </div>
+
+                <hr class="separator">
+                
+                <div id="uploadForm" class="upload-form hidden">
+                    
+                    <p>Anda memilih: <strong id="selectedPlantName"></strong></p>
+
+                    <div id="dropzone" class="dropzone"> 
+                        <div class="dropzone-content"> 
+                            <i class="icon-upload"></i> 
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <button id="browseBtn" type="button">Pilih Gambar</button> 
+                            <p>Atau seret & lepas file gambar di sini</p>
+                        </div>
+                    </div>
+                    
+                    <img id="previewImg" class="preview" src="#" alt="Pratinjau Gambar" style="display: none;">
+
+                    <select id="speciesSelect" style="display: none;">
+                        <option value="kelapa">Kelapa</option>
+                        <option value="jagung">Jagung</option>
+                        <option value="pisang">Pisang</option>
+                    </select>
+                    
+                    <br>
+                    
+                    <button id="predictBtn" type="button" class="primary">Prediksi Sekarang</button>
+                        <i class="icon-search"></i> Prediksi Sekarang
+                        <span id="spinner" class="spinner" style="display: none;"></span> 
+                    </button>
+                </div>
+                
+                <div id="resultSection" class="result" hidden>
+                    <div class="card"> 
+                        <h3>Hasil Deteksi</h3>
+                        <p>Kelas Prediksi: <strong id="predClass">-</strong></p>
+                        <p>Tingkat Keyakinan: <strong id="confidence">-</strong></p>
+                        <p id="predSpecies">Jenis Tanaman: <strong id="predSpecies">-</strong></p>
+                        
+                        <div id="top3" hidden>
+                            <h4>3 Prediksi Teratas:</h4>
+                            <ul id="top3List">
+                                </ul>
+                        </div>
+
+                        <hr>
+                        <!-- Saran Pengobatan dirender dinamis oleh script.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tentang" class="info-section">
+            <div class="container">
+                <header>
+                    <h2>Tentang Sistem</h2>
+                    <p class="muted">Teknologi AI untuk deteksi penyakit daun tanaman monokotil.</p>
+                </header>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>AI Technology</h3>
+                        <p>Menggunakan model CNN yang telah dilatih khusus untuk mendeteksi penyakit daun.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Akurasi Tinggi</h3>
+                        <p>Sistem dapat mendeteksi berbagai kondisi berbeda dengan tingkat akurasi yang sangat baik.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Cepat & Mudah</h3>
+                        <p>Hasil klasifikasi didapat dalam hitungan detik dengan antarmuka yang ramah pengguna.</p>
+                    </div>
+                </div>
+
+                <div class="disease-lists-container">
+                    <h3>Jenis Penyakit yang Dapat Diprediksi</h3>
+
+                    <h4>🌴 Kelapa</h4>
+                    <ul class="disease-list">
+                        <li>Healthy Leaves (Daun Sehat)</li>
+                        <li>CCI Caterpillars (Serangan Ulat)</li>
+                        <li>WCLWD Flaccidity (Daun Layu/Kendur)</li>
+                        <li>WCLWD Drying of Leaves (Daun Mengering)</li>
+                        <li>WCLWD Yellowing (Daun Menguning)</li>
+                    </ul>
+                    
+                    <h4>🌽 Jagung</h4>
+                    <ul class="disease-list">
+                        <li>Daun Sehat</li>
+                        <li>Bercak Daun</li>
+                        <li>Hawar Daun</li>
+                        <li>Karat Daun</li>
+                    </ul>
+
+                    <h4>🍌 Pisang</h4>
+                    <ul class="disease-list">
+                        <li>Banana Healthy Leaf (Daun Sehat)</li>
+                        <li>Banana Black Sigatoka Disease (Sigatoka Hitam)</li>
+                        <li>Banana Yellow Sigatoka Disease (Sigatoka Kuning)</li>
+                        <li>Banana Panama Disease (Penyakit Panama)</li>
+                        <li>Banana Moko Disease (Penyakit Moko)</li>
+                        <li>Banana Bract Mosaic Virus Disease (Virus Mosaik Braktea)</li>
+                        <li>Banana Insect Pest Disease (Hama Serangga)</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="kontak" class="contact-section">
+            <div class="container">
+                <header>
+                    <h2>Kontak Kami</h2>
+                    <p class="muted">Hubungi kami untuk informasi lebih lanjut atau dukungan.</p>
+                </header>
+                <div class="card contact-card">
+                    <p><strong>Email:</strong> fociecklarose@gmail.com</p>
+                    <p><strong>Telepon:</strong> +62 812-4628-3958</p>
+                    <p><strong>Alamat:</strong> Jl. Juanda, UMKT, Kota Samarinda</p>
+                </div>
+            </div>
+        </section>
+
+    </div> <footer>
+        <div class="container">
+            &copy; 2025 MonokotilDoc AI. All rights reserved. | Ditenagai oleh Teknologi AI.
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
